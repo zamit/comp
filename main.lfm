@@ -1,0 +1,49 @@
+object Form1: TForm1
+  Left = 748
+  Height = 1045
+  Top = 289
+  Width = 1445
+  Caption = 'Form1'
+  ClientHeight = 1045
+  ClientWidth = 1445
+  DesignTimePPI = 192
+  LCLVersion = '4.4.0.0'
+  object DBGrid1: TDBGrid
+    Left = 24
+    Height = 592
+    Top = 32
+    Width = 1384
+    Color = clWindow
+    Columns = <>
+    DataSource = DataSource1
+    TabOrder = 0
+  end
+  object ZConnection1: TZConnection
+    ControlsCodePage = cCP_UTF8
+    Properties.Strings = (
+      'RawStringEncoding=DB_CP'
+    )
+    Connected = True
+    DisableSavepoints = False
+    HostName = '192.168.40.1'
+    Port = 0
+    Database = 'ont'
+    User = 'teacher'
+    Password = 'teacheront'
+    Protocol = 'postgresql'
+    Left = 88
+    Top = 220
+  end
+  object ZTable1: TZTable
+    Connection = ZConnection1
+    Active = True
+    TableName = 'invent.computers'
+    Left = 186
+    Top = 176
+  end
+  object DataSource1: TDataSource
+    DataSet = ZTable1
+    Left = 167
+    Top = 326
+  end
+end
